@@ -1,0 +1,18 @@
+{
+  "@@locale": "ru",
+
+  "loginTitle": "Вход",
+  "registerTitle": "Регистрация",
+  "email": "Электронная почта",
+  "password": "Пароль",
+  "createAccount": "Создать аккаунт",
+  "loginButton": "Войти",
+  "registerButton": "Зарегистрироваться",
+
+  "emailRequired": "Email обязателен",
+  "invalidEmail": "Некорректный email",
+  "passwordRequired": "Пароль обязателен",
+  "passwordMinLength": "Минимум 6 символов",
+  "todoListTitle": "Список дел",
+  "enterTodo": "Добавить дело"
+}

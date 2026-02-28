@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+
+  "loginTitle": "Login",
+  "registerTitle": "Register",
+  "email": "Email",
+  "password": "Password",
+  "createAccount": "Create account",
+  "loginButton": "Login",
+  "registerButton": "Register",
+
+  "emailRequired": "Email is required",
+  "invalidEmail": "Invalid email",
+  "passwordRequired": "Password is required",
+  "passwordMinLength": "Minimum 6 characters",
+  "todoListTitle": "TODO list",
+  "enterTodo": "Add TODO"
+}
