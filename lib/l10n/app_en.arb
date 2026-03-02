@@ -1,18 +1,29 @@
 {
   "@@locale": "en",
-
   "loginTitle": "Login",
   "registerTitle": "Register",
   "email": "Email",
   "password": "Password",
   "createAccount": "Create account",
   "loginButton": "Login",
+  "logout": "Logout",
+  "confirmLogout": "Confirm logout",
+  "confirmationLogoutText": "Are you sure you want to logout?",
+  "user": "User",
   "registerButton": "Register",
-
+  "unknown": "Unknown",
   "emailRequired": "Email is required",
   "invalidEmail": "Invalid email",
   "passwordRequired": "Password is required",
   "passwordMinLength": "Minimum 6 characters",
   "todoListTitle": "TODO list",
-  "enterTodo": "Add TODO"
+  "enterTodo": "Add TODO",
+  "notAuthenticated": "User not authenticated",
+  "editTodo": "Edit todo",
+  "enterNewTitle": "Enter new title",
+  "enterTitle": "Enter todo title",
+  "enterText": "Enter todo text",
+  "cancel": "Cancel",
+  "save": "Save",
+  "wait": "Please wait"
 }

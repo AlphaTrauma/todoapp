@@ -27,7 +27,22 @@ class SRu extends S {
   String get loginButton => 'Войти';
 
   @override
+  String get logout => 'Выйти из аккаунта';
+
+  @override
+  String get confirmLogout => 'Подтверждение выхода';
+
+  @override
+  String get confirmationLogoutText => 'Вы уверены, что хотите выйти?';
+
+  @override
+  String get user => 'Пользователь';
+
+  @override
   String get registerButton => 'Зарегистрироваться';
+
+  @override
+  String get unknown => 'Неизвестный пользователь';
 
   @override
   String get emailRequired => 'Email обязателен';
@@ -42,8 +57,47 @@ class SRu extends S {
   String get passwordMinLength => 'Минимум 6 символов';
 
   @override
-  String get todoListTitle => 'Список дел';
+  String get todoListTitle => 'Список задач';
 
   @override
-  String get enterTodo => 'Добавить дело';
+  String get enterTodo => 'Добавить задачу';
+
+  @override
+  String get notAuthenticated => 'Пользователь не авторизован';
+
+  @override
+  String get editTodo => 'Редактирование задачи';
+
+  @override
+  String get enterNewTitle => 'Введите новый заголовок';
+
+  @override
+  String get enterTitle => 'Введите заголовок';
+
+  @override
+  String get enterText => 'Введите текст';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get wait => 'Please wait';
+
+  @override
+  String get emailAlreadyInUse => 'Email already in use';
+
+  @override
+  String get wrongPassword => 'Wrong password';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get weakPassword => 'Password too weak';
+
+  @override
+  String get unknownError => 'Unknown error occured';
 }

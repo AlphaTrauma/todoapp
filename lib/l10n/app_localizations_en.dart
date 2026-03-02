@@ -27,7 +27,22 @@ class SEn extends S {
   String get loginButton => 'Login';
 
   @override
+  String get logout => 'Logout';
+
+  @override
+  String get confirmLogout => 'Confirm logout';
+
+  @override
+  String get confirmationLogoutText => 'Are you sure you want to logout?';
+
+  @override
+  String get user => 'User';
+
+  @override
   String get registerButton => 'Register';
+
+  @override
+  String get unknown => 'Unknown';
 
   @override
   String get emailRequired => 'Email is required';
@@ -46,4 +61,43 @@ class SEn extends S {
 
   @override
   String get enterTodo => 'Add TODO';
+
+  @override
+  String get notAuthenticated => 'User not authenticated';
+
+  @override
+  String get editTodo => 'Edit todo';
+
+  @override
+  String get enterNewTitle => 'Enter new title';
+
+  @override
+  String get enterTitle => 'Enter todo title';
+
+  @override
+  String get enterText => 'Enter todo text';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get wait => 'Please wait';
+
+  @override
+  String get emailAlreadyInUse => 'Email already in use';
+
+  @override
+  String get wrongPassword => 'Wrong password';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get weakPassword => 'Password too weak';
+
+  @override
+  String get unknownError => 'Unknown error occured';
 }

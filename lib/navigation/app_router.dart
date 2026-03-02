@@ -7,8 +7,6 @@ import 'package:todoapp/features/auth/presentation/controller/login_cubit.dart';
 import 'package:todoapp/features/auth/presentation/controller/register_cubit.dart';
 import 'package:todoapp/features/auth/data/auth_repository.dart';
 import 'package:todoapp/features/auth/presentation/controller/auth_cubit.dart';
-import 'package:todoapp/features/todo/presentation/controller/todo_cubit.dart';
-import 'package:todoapp/features/todo/data/todo_repository.dart';
 
 import '../features/auth/presentation/pages/login_page.dart';
 import '../features/auth/presentation/pages/register_page.dart';

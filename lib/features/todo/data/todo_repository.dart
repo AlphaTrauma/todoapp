@@ -4,23 +4,36 @@ import '../domain/todo_item.dart';
 class TodoRepository {
   final FirebaseFirestore _firestore;
 
-  TodoRepository({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+  TodoRepository({
+    FirebaseFirestore? firestore,
+  }) : _firestore = firestore ?? FirebaseFirestore.instance;
 
-  CollectionReference<Map<String, dynamic>> get _todos =>
-      _firestore.collection('todos');
-
-  Stream<List<TodoItem>> todosStream() {
-    return _todos.snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => TodoItem.fromJson(doc.data()..['id'] = doc.id)).toList());
+  CollectionReference<Map<String, dynamic>> _todosRef(String uid) {
+    return _firestore.collection('users').doc(uid).collection('todos');
   }
 
-  Future<void> addTodo(TodoItem todo) =>
-      _todos.doc(todo.id).set(todo.toJson());
+  Stream<List<TodoItem>> todosStream(String uid) {
+    return _todosRef(uid)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs.map((doc) {
+            final data = doc.data();
+            data['id'] = doc.id;
+            return TodoItem.fromJson(data);
+          }).toList(),
+        );
+  }
 
-  Future<void> updateTodo(TodoItem todo) =>
-      _todos.doc(todo.id).update(todo.toJson());
+  Future<void> addTodo(String uid, TodoItem todo) {
+    return _todosRef(uid).doc(todo.id).set(todo.toJson());
+  }
 
-  Future<void> deleteTodo(String id) =>
-      _todos.doc(id).delete();
+  Future<void> updateTodo(String uid, TodoItem todo) {
+    return _todosRef(uid).doc(todo.id).update(todo.toJson());
+  }
+
+  Future<void> deleteTodo(String uid, String id) {
+    return _todosRef(uid).doc(id).delete();
+  }
 }

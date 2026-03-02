@@ -42,6 +42,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets: 
+    - .env
 
 flutter_intl:
   main_locale: ru

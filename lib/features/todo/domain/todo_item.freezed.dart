@@ -16,6 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$TodoItem {
   String get id;
   String get title;
+  String get text;
+  DateTime get createdAt;
   bool get completed;
 
   /// Create a copy of TodoItem
@@ -35,17 +37,21 @@ mixin _$TodoItem {
             other is TodoItem &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
+            (identical(other.text, text) || other.text == text) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
             (identical(other.completed, completed) ||
                 other.completed == completed));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, title, completed);
+  int get hashCode =>
+      Object.hash(runtimeType, id, title, text, createdAt, completed);
 
   @override
   String toString() {
-    return 'TodoItem(id: $id, title: $title, completed: $completed)';
+    return 'TodoItem(id: $id, title: $title, text: $text, createdAt: $createdAt, completed: $completed)';
   }
 }
 
@@ -54,7 +60,12 @@ abstract mixin class $TodoItemCopyWith<$Res> {
   factory $TodoItemCopyWith(TodoItem value, $Res Function(TodoItem) _then) =
       _$TodoItemCopyWithImpl;
   @useResult
-  $Res call({String id, String title, bool completed});
+  $Res call(
+      {String id,
+      String title,
+      String text,
+      DateTime createdAt,
+      bool completed});
 }
 
 /// @nodoc
@@ -71,6 +82,8 @@ class _$TodoItemCopyWithImpl<$Res> implements $TodoItemCopyWith<$Res> {
   $Res call({
     Object? id = null,
     Object? title = null,
+    Object? text = null,
+    Object? createdAt = null,
     Object? completed = null,
   }) {
     return _then(_self.copyWith(
@@ -82,6 +95,14 @@ class _$TodoItemCopyWithImpl<$Res> implements $TodoItemCopyWith<$Res> {
           ? _self.title
           : title // ignore: cast_nullable_to_non_nullable
               as String,
+      text: null == text
+          ? _self.text
+          : text // ignore: cast_nullable_to_non_nullable
+              as String,
+      createdAt: null == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
       completed: null == completed
           ? _self.completed
           : completed // ignore: cast_nullable_to_non_nullable
@@ -183,13 +204,16 @@ extension TodoItemPatterns on TodoItem {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(String id, String title, bool completed)? $default, {
+    TResult Function(String id, String title, String text, DateTime createdAt,
+            bool completed)?
+        $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _TodoItem() when $default != null:
-        return $default(_that.id, _that.title, _that.completed);
+        return $default(_that.id, _that.title, _that.text, _that.createdAt,
+            _that.completed);
       case _:
         return orElse();
     }
@@ -210,12 +234,15 @@ extension TodoItemPatterns on TodoItem {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(String id, String title, bool completed) $default,
+    TResult Function(String id, String title, String text, DateTime createdAt,
+            bool completed)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TodoItem():
-        return $default(_that.id, _that.title, _that.completed);
+        return $default(_that.id, _that.title, _that.text, _that.createdAt,
+            _that.completed);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -235,12 +262,15 @@ extension TodoItemPatterns on TodoItem {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(String id, String title, bool completed)? $default,
+    TResult? Function(String id, String title, String text, DateTime createdAt,
+            bool completed)?
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TodoItem() when $default != null:
-        return $default(_that.id, _that.title, _that.completed);
+        return $default(_that.id, _that.title, _that.text, _that.createdAt,
+            _that.completed);
       case _:
         return null;
     }
@@ -251,7 +281,11 @@ extension TodoItemPatterns on TodoItem {
 @JsonSerializable()
 class _TodoItem implements TodoItem {
   const _TodoItem(
-      {required this.id, required this.title, this.completed = false});
+      {required this.id,
+      required this.title,
+      this.text = '',
+      required this.createdAt,
+      this.completed = false});
   factory _TodoItem.fromJson(Map<String, dynamic> json) =>
       _$TodoItemFromJson(json);
 
@@ -259,6 +293,11 @@ class _TodoItem implements TodoItem {
   final String id;
   @override
   final String title;
+  @override
+  @JsonKey()
+  final String text;
+  @override
+  final DateTime createdAt;
   @override
   @JsonKey()
   final bool completed;
@@ -285,17 +324,21 @@ class _TodoItem implements TodoItem {
             other is _TodoItem &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
+            (identical(other.text, text) || other.text == text) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
             (identical(other.completed, completed) ||
                 other.completed == completed));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, title, completed);
+  int get hashCode =>
+      Object.hash(runtimeType, id, title, text, createdAt, completed);
 
   @override
   String toString() {
-    return 'TodoItem(id: $id, title: $title, completed: $completed)';
+    return 'TodoItem(id: $id, title: $title, text: $text, createdAt: $createdAt, completed: $completed)';
   }
 }
 
@@ -306,7 +349,12 @@ abstract mixin class _$TodoItemCopyWith<$Res>
       __$TodoItemCopyWithImpl;
   @override
   @useResult
-  $Res call({String id, String title, bool completed});
+  $Res call(
+      {String id,
+      String title,
+      String text,
+      DateTime createdAt,
+      bool completed});
 }
 
 /// @nodoc
@@ -323,6 +371,8 @@ class __$TodoItemCopyWithImpl<$Res> implements _$TodoItemCopyWith<$Res> {
   $Res call({
     Object? id = null,
     Object? title = null,
+    Object? text = null,
+    Object? createdAt = null,
     Object? completed = null,
   }) {
     return _then(_TodoItem(
@@ -334,6 +384,14 @@ class __$TodoItemCopyWithImpl<$Res> implements _$TodoItemCopyWith<$Res> {
           ? _self.title
           : title // ignore: cast_nullable_to_non_nullable
               as String,
+      text: null == text
+          ? _self.text
+          : text // ignore: cast_nullable_to_non_nullable
+              as String,
+      createdAt: null == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
       completed: null == completed
           ? _self.completed
           : completed // ignore: cast_nullable_to_non_nullable

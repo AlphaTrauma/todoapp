@@ -1,18 +1,29 @@
 {
   "@@locale": "ru",
-
   "loginTitle": "Вход",
   "registerTitle": "Регистрация",
   "email": "Электронная почта",
   "password": "Пароль",
   "createAccount": "Создать аккаунт",
   "loginButton": "Войти",
+  "logout": "Выйти из аккаунта",
+  "confirmLogout": "Подтверждение выхода",
+  "confirmationLogoutText": "Вы уверены, что хотите выйти?",
+  "user": "Пользователь",
   "registerButton": "Зарегистрироваться",
-
+  "unknown": "Неизвестный пользователь",
   "emailRequired": "Email обязателен",
   "invalidEmail": "Некорректный email",
   "passwordRequired": "Пароль обязателен",
   "passwordMinLength": "Минимум 6 символов",
-  "todoListTitle": "Список дел",
-  "enterTodo": "Добавить дело"
+  "todoListTitle": "Список задач",
+  "enterTodo": "Добавить задачу",
+  "notAuthenticated": "Пользователь не авторизован",
+  "editTodo": "Редактирование задачи",
+  "enterNewTitle": "Введите новый заголовок",
+  "enterTitle": "Введите заголовок",
+  "enterText": "Введите текст",
+  "cancel": "Отмена",
+  "save": "Сохранить",
+  "wait": "Подождите..."
 }

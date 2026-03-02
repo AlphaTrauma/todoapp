@@ -1,6 +1,5 @@
 import 'package:todoapp/features/todo/data/todo_repository.dart';
-import 'package:todoapp/features/todo/presentation/controller/todo_cubit.dart';
-
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'app.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:todoapp/features/auth/data/auth_repository.dart';
@@ -11,7 +10,7 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await dotenv.load(fileName: ".env");
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -28,7 +27,6 @@ void main() async {
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => AuthCubit(authRepository)),
-          BlocProvider(create: (_) => TodoCubit(todoRepository)),
         ],
         child: const App(),
       ),

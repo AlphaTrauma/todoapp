@@ -41,7 +41,7 @@ class _AppState extends State<App> {
       ],
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.blue,
+        colorSchemeSeed: Colors.deepPurpleAccent,
       ),
     );
   }
