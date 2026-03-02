@@ -25,5 +25,14 @@
   "enterText": "Enter todo text",
   "cancel": "Cancel",
   "save": "Save",
-  "wait": "Please wait"
+  "wait": "Please wait",
+  "errorInvalidCredentials": "Invalid credentials",
+  "errorEmailAlreadyInUse": "Email already in use",
+  "errorWeakPassword": "Password is too weak",
+  "errorInvalidEmail": "Invalid email",
+  "errorUnknown": "Unknown error",
+  "errorTodoLoad": "Todo loading error",
+  "errorTodoWrite": "Todo updating error",
+  "retry": "Retry",
+  "emptyTodoList": "Todo list is empty"
 }

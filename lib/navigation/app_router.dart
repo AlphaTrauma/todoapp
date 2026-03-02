@@ -1,11 +1,10 @@
-import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart'; 
 import './routes/app_routes.dart';
 import './routes/auth_redirect.dart';
 import './refresh_stream.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todoapp/features/auth/presentation/controller/login_cubit.dart';
-import 'package:todoapp/features/auth/presentation/controller/register_cubit.dart';
-import 'package:todoapp/features/auth/data/auth_repository.dart';
+import 'package:todoapp/features/auth/presentation/controller/auth_form_cubit.dart'; 
+import 'package:todoapp/features/auth/domain/repositories/auth_repository.dart';
 import 'package:todoapp/features/auth/presentation/controller/auth_cubit.dart';
 
 import '../features/auth/presentation/pages/login_page.dart';
@@ -32,8 +31,9 @@ class AppRouter {
         name: AppRoutes.login.routeName,
         builder: (context, state) {
           return BlocProvider(
-            create: (_) => LoginCubit(
+            create: (_) => AuthFormCubit(
               context.read<AuthRepository>(),
+              AuthFormMode.login,
             ),
             child: const LoginPage(),
           );
@@ -44,8 +44,9 @@ class AppRouter {
             name: AppRoutes.login.register.fullName,
             builder: (context, state) {
               return BlocProvider(
-                create: (_) => RegisterCubit(
+                create: (_) => AuthFormCubit(
                   context.read<AuthRepository>(),
+                  AuthFormMode.register,
                 ),
                 child: const RegisterPage(),
               );

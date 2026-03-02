@@ -87,17 +87,29 @@ class SEn extends S {
   String get wait => 'Please wait';
 
   @override
-  String get emailAlreadyInUse => 'Email already in use';
+  String get errorInvalidCredentials => 'Invalid credentials';
 
   @override
-  String get wrongPassword => 'Wrong password';
+  String get errorEmailAlreadyInUse => 'Email already in use';
 
   @override
-  String get userNotFound => 'User not found';
+  String get errorWeakPassword => 'Password is too weak';
 
   @override
-  String get weakPassword => 'Password too weak';
+  String get errorInvalidEmail => 'Invalid email';
 
   @override
-  String get unknownError => 'Unknown error occured';
+  String get errorUnknown => 'Unknown error';
+
+  @override
+  String get errorTodoLoad => 'Todo loading error';
+
+  @override
+  String get errorTodoWrite => 'Todo updating error';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get emptyTodoList => 'Todo list is empty';
 }

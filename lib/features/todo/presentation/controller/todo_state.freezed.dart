@@ -157,7 +157,7 @@ extension TodoStatePatterns on TodoState {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(List<TodoItem> todos)? success,
-    TResult Function(String message)? failure,
+    TResult Function(TodoException exception)? failure,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -169,7 +169,7 @@ extension TodoStatePatterns on TodoState {
       case _Success() when success != null:
         return success(_that.todos);
       case _Failure() when failure != null:
-        return failure(_that.message);
+        return failure(_that.exception);
       case _:
         return orElse();
     }
@@ -193,7 +193,7 @@ extension TodoStatePatterns on TodoState {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(List<TodoItem> todos) success,
-    required TResult Function(String message) failure,
+    required TResult Function(TodoException exception) failure,
   }) {
     final _that = this;
     switch (_that) {
@@ -204,7 +204,7 @@ extension TodoStatePatterns on TodoState {
       case _Success():
         return success(_that.todos);
       case _Failure():
-        return failure(_that.message);
+        return failure(_that.exception);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -227,7 +227,7 @@ extension TodoStatePatterns on TodoState {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(List<TodoItem> todos)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(TodoException exception)? failure,
   }) {
     final _that = this;
     switch (_that) {
@@ -238,7 +238,7 @@ extension TodoStatePatterns on TodoState {
       case _Success() when success != null:
         return success(_that.todos);
       case _Failure() when failure != null:
-        return failure(_that.message);
+        return failure(_that.exception);
       case _:
         return null;
     }
@@ -356,9 +356,9 @@ class __$SuccessCopyWithImpl<$Res> implements _$SuccessCopyWith<$Res> {
 /// @nodoc
 
 class _Failure implements TodoState {
-  const _Failure(this.message);
+  const _Failure(this.exception);
 
-  final String message;
+  final TodoException exception;
 
   /// Create a copy of TodoState
   /// with the given fields replaced by the non-null parameter values.
@@ -372,15 +372,16 @@ class _Failure implements TodoState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _Failure &&
-            (identical(other.message, message) || other.message == message));
+            (identical(other.exception, exception) ||
+                other.exception == exception));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, message);
+  int get hashCode => Object.hash(runtimeType, exception);
 
   @override
   String toString() {
-    return 'TodoState.failure(message: $message)';
+    return 'TodoState.failure(exception: $exception)';
   }
 }
 
@@ -390,7 +391,7 @@ abstract mixin class _$FailureCopyWith<$Res>
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) =
       __$FailureCopyWithImpl;
   @useResult
-  $Res call({String message});
+  $Res call({TodoException exception});
 }
 
 /// @nodoc
@@ -404,13 +405,13 @@ class __$FailureCopyWithImpl<$Res> implements _$FailureCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? message = null,
+    Object? exception = null,
   }) {
     return _then(_Failure(
-      null == message
-          ? _self.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
+      null == exception
+          ? _self.exception
+          : exception // ignore: cast_nullable_to_non_nullable
+              as TodoException,
     ));
   }
 }

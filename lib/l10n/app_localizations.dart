@@ -253,35 +253,59 @@ abstract class S {
   /// **'Please wait'**
   String get wait;
 
-  /// No description provided for @emailAlreadyInUse.
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid credentials'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailAlreadyInUse.
   ///
   /// In en, this message translates to:
   /// **'Email already in use'**
-  String get emailAlreadyInUse;
+  String get errorEmailAlreadyInUse;
 
-  /// No description provided for @wrongPassword.
+  /// No description provided for @errorWeakPassword.
   ///
   /// In en, this message translates to:
-  /// **'Wrong password'**
-  String get wrongPassword;
+  /// **'Password is too weak'**
+  String get errorWeakPassword;
 
-  /// No description provided for @userNotFound.
+  /// No description provided for @errorInvalidEmail.
   ///
   /// In en, this message translates to:
-  /// **'User not found'**
-  String get userNotFound;
+  /// **'Invalid email'**
+  String get errorInvalidEmail;
 
-  /// No description provided for @weakPassword.
+  /// No description provided for @errorUnknown.
   ///
   /// In en, this message translates to:
-  /// **'Password too weak'**
-  String get weakPassword;
+  /// **'Unknown error'**
+  String get errorUnknown;
 
-  /// No description provided for @unknownError.
+  /// No description provided for @errorTodoLoad.
   ///
   /// In en, this message translates to:
-  /// **'Unknown error occured'**
-  String get unknownError;
+  /// **'Todo loading error'**
+  String get errorTodoLoad;
+
+  /// No description provided for @errorTodoWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Todo updating error'**
+  String get errorTodoWrite;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @emptyTodoList.
+  ///
+  /// In en, this message translates to:
+  /// **'Todo list is empty'**
+  String get emptyTodoList;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

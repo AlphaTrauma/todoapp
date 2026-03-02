@@ -1,19 +1,18 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import '../../data/auth_repository.dart';
+import 'package:todoapp/features/auth/domain/entities/app_user.dart';
+import 'package:todoapp/features/auth/domain/repositories/auth_repository.dart';
 import './state/auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authRepository)
-      : super(const AuthState.unknown()) {
+  AuthCubit(this._authRepository) : super(const AuthState.unknown()) {
     _subscription = _authRepository.user.listen(_onUserChanged);
   }
 
   final AuthRepository _authRepository;
-  late final StreamSubscription<User?> _subscription;
+  late final StreamSubscription<AppUser?> _subscription;
 
-  void _onUserChanged(User? user) {
+  void _onUserChanged(AppUser? user) {
     if (user != null) {
       emit(AuthState.authenticated(user));
     } else {

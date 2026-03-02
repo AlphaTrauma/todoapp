@@ -146,7 +146,7 @@ extension AuthStatePatterns on AuthState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? unknown,
-    TResult Function(User user)? authenticated,
+    TResult Function(AppUser user)? authenticated,
     TResult Function()? unauthenticated,
     required TResult orElse(),
   }) {
@@ -179,7 +179,7 @@ extension AuthStatePatterns on AuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() unknown,
-    required TResult Function(User user) authenticated,
+    required TResult Function(AppUser user) authenticated,
     required TResult Function() unauthenticated,
   }) {
     final _that = this;
@@ -210,7 +210,7 @@ extension AuthStatePatterns on AuthState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? unknown,
-    TResult? Function(User user)? authenticated,
+    TResult? Function(AppUser user)? authenticated,
     TResult? Function()? unauthenticated,
   }) {
     final _that = this;
@@ -252,7 +252,7 @@ class _Unknown implements AuthState {
 class _Authenticated implements AuthState {
   const _Authenticated(this.user);
 
-  final User user;
+  final AppUser user;
 
   /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
@@ -285,7 +285,7 @@ abstract mixin class _$AuthenticatedCopyWith<$Res>
           _Authenticated value, $Res Function(_Authenticated) _then) =
       __$AuthenticatedCopyWithImpl;
   @useResult
-  $Res call({User user});
+  $Res call({AppUser user});
 }
 
 /// @nodoc
@@ -306,7 +306,7 @@ class __$AuthenticatedCopyWithImpl<$Res>
       null == user
           ? _self.user
           : user // ignore: cast_nullable_to_non_nullable
-              as User,
+              as AppUser,
     ));
   }
 }

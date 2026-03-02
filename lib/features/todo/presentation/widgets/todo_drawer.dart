@@ -45,6 +45,8 @@ class TodoDrawer extends StatelessWidget {
     BuildContext context,
   ) async {
     final s = S.of(context);
+    final navigator = Navigator.of(context);
+    final authCubit = context.read<AuthCubit>(); 
     final result = await showDialog<bool>(
       context: context,
       builder: (context) {
@@ -66,8 +68,8 @@ class TodoDrawer extends StatelessWidget {
     );
 
     if (result == true) {
-      Navigator.of(context).pop();
-      context.read<AuthCubit>().logOut();
+      navigator.pop();
+      authCubit.logOut();
     }
   }
 }

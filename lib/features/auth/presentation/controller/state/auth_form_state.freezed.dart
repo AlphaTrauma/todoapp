@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'login_state.dart';
+part of 'auth_form_state.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,11 +13,11 @@ part of 'login_state.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$LoginState {
+mixin _$AuthFormState {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is LoginState);
+        (other.runtimeType == runtimeType && other is AuthFormState);
   }
 
   @override
@@ -25,17 +25,17 @@ mixin _$LoginState {
 
   @override
   String toString() {
-    return 'LoginState()';
+    return 'AuthFormState()';
   }
 }
 
 /// @nodoc
-class $LoginStateCopyWith<$Res> {
-  $LoginStateCopyWith(LoginState _, $Res Function(LoginState) __);
+class $AuthFormStateCopyWith<$Res> {
+  $AuthFormStateCopyWith(AuthFormState _, $Res Function(AuthFormState) __);
 }
 
-/// Adds pattern-matching-related methods to [LoginState].
-extension LoginStatePatterns on LoginState {
+/// Adds pattern-matching-related methods to [AuthFormState].
+extension AuthFormStatePatterns on AuthFormState {
   /// A variant of `map` that fallback to returning `orElse`.
   ///
   /// It is equivalent to doing:
@@ -157,7 +157,8 @@ extension LoginStatePatterns on LoginState {
     TResult Function(String email, String password)? initial,
     TResult Function(String email, String password)? loading,
     TResult Function()? success,
-    TResult Function(String message, String email, String password)? failure,
+    TResult Function(AuthException exception, String email, String password)?
+        failure,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -169,7 +170,7 @@ extension LoginStatePatterns on LoginState {
       case _Success() when success != null:
         return success();
       case _Failure() when failure != null:
-        return failure(_that.message, _that.email, _that.password);
+        return failure(_that.exception, _that.email, _that.password);
       case _:
         return orElse();
     }
@@ -193,7 +194,8 @@ extension LoginStatePatterns on LoginState {
     required TResult Function(String email, String password) initial,
     required TResult Function(String email, String password) loading,
     required TResult Function() success,
-    required TResult Function(String message, String email, String password)
+    required TResult Function(
+            AuthException exception, String email, String password)
         failure,
   }) {
     final _that = this;
@@ -205,7 +207,7 @@ extension LoginStatePatterns on LoginState {
       case _Success():
         return success();
       case _Failure():
-        return failure(_that.message, _that.email, _that.password);
+        return failure(_that.exception, _that.email, _that.password);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -228,7 +230,8 @@ extension LoginStatePatterns on LoginState {
     TResult? Function(String email, String password)? initial,
     TResult? Function(String email, String password)? loading,
     TResult? Function()? success,
-    TResult? Function(String message, String email, String password)? failure,
+    TResult? Function(AuthException exception, String email, String password)?
+        failure,
   }) {
     final _that = this;
     switch (_that) {
@@ -239,7 +242,7 @@ extension LoginStatePatterns on LoginState {
       case _Success() when success != null:
         return success();
       case _Failure() when failure != null:
-        return failure(_that.message, _that.email, _that.password);
+        return failure(_that.exception, _that.email, _that.password);
       case _:
         return null;
     }
@@ -248,15 +251,15 @@ extension LoginStatePatterns on LoginState {
 
 /// @nodoc
 
-class _Initial implements LoginState {
-  const _Initial({this.email = '', this.password = ''});
+class _Initial extends AuthFormState {
+  const _Initial({this.email = '', this.password = ''}) : super._();
 
   @JsonKey()
   final String email;
   @JsonKey()
   final String password;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthFormState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
@@ -278,13 +281,13 @@ class _Initial implements LoginState {
 
   @override
   String toString() {
-    return 'LoginState.initial(email: $email, password: $password)';
+    return 'AuthFormState.initial(email: $email, password: $password)';
   }
 }
 
 /// @nodoc
 abstract mixin class _$InitialCopyWith<$Res>
-    implements $LoginStateCopyWith<$Res> {
+    implements $AuthFormStateCopyWith<$Res> {
   factory _$InitialCopyWith(_Initial value, $Res Function(_Initial) _then) =
       __$InitialCopyWithImpl;
   @useResult
@@ -298,7 +301,7 @@ class __$InitialCopyWithImpl<$Res> implements _$InitialCopyWith<$Res> {
   final _Initial _self;
   final $Res Function(_Initial) _then;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthFormState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
@@ -320,13 +323,13 @@ class __$InitialCopyWithImpl<$Res> implements _$InitialCopyWith<$Res> {
 
 /// @nodoc
 
-class _Loading implements LoginState {
-  const _Loading({required this.email, required this.password});
+class _Loading extends AuthFormState {
+  const _Loading({required this.email, required this.password}) : super._();
 
   final String email;
   final String password;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthFormState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
@@ -348,13 +351,13 @@ class _Loading implements LoginState {
 
   @override
   String toString() {
-    return 'LoginState.loading(email: $email, password: $password)';
+    return 'AuthFormState.loading(email: $email, password: $password)';
   }
 }
 
 /// @nodoc
 abstract mixin class _$LoadingCopyWith<$Res>
-    implements $LoginStateCopyWith<$Res> {
+    implements $AuthFormStateCopyWith<$Res> {
   factory _$LoadingCopyWith(_Loading value, $Res Function(_Loading) _then) =
       __$LoadingCopyWithImpl;
   @useResult
@@ -368,7 +371,7 @@ class __$LoadingCopyWithImpl<$Res> implements _$LoadingCopyWith<$Res> {
   final _Loading _self;
   final $Res Function(_Loading) _then;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthFormState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
@@ -390,8 +393,8 @@ class __$LoadingCopyWithImpl<$Res> implements _$LoadingCopyWith<$Res> {
 
 /// @nodoc
 
-class _Success implements LoginState {
-  const _Success();
+class _Success extends AuthFormState {
+  const _Success() : super._();
 
   @override
   bool operator ==(Object other) {
@@ -404,21 +407,22 @@ class _Success implements LoginState {
 
   @override
   String toString() {
-    return 'LoginState.success()';
+    return 'AuthFormState.success()';
   }
 }
 
 /// @nodoc
 
-class _Failure implements LoginState {
+class _Failure extends AuthFormState {
   const _Failure(
-      {required this.message, required this.email, required this.password});
+      {required this.exception, required this.email, required this.password})
+      : super._();
 
-  final String message;
+  final AuthException exception;
   final String email;
   final String password;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthFormState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
@@ -430,28 +434,29 @@ class _Failure implements LoginState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _Failure &&
-            (identical(other.message, message) || other.message == message) &&
+            (identical(other.exception, exception) ||
+                other.exception == exception) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.password, password) ||
                 other.password == password));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, message, email, password);
+  int get hashCode => Object.hash(runtimeType, exception, email, password);
 
   @override
   String toString() {
-    return 'LoginState.failure(message: $message, email: $email, password: $password)';
+    return 'AuthFormState.failure(exception: $exception, email: $email, password: $password)';
   }
 }
 
 /// @nodoc
 abstract mixin class _$FailureCopyWith<$Res>
-    implements $LoginStateCopyWith<$Res> {
+    implements $AuthFormStateCopyWith<$Res> {
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) =
       __$FailureCopyWithImpl;
   @useResult
-  $Res call({String message, String email, String password});
+  $Res call({AuthException exception, String email, String password});
 }
 
 /// @nodoc
@@ -461,19 +466,19 @@ class __$FailureCopyWithImpl<$Res> implements _$FailureCopyWith<$Res> {
   final _Failure _self;
   final $Res Function(_Failure) _then;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthFormState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? message = null,
+    Object? exception = null,
     Object? email = null,
     Object? password = null,
   }) {
     return _then(_Failure(
-      message: null == message
-          ? _self.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
+      exception: null == exception
+          ? _self.exception
+          : exception // ignore: cast_nullable_to_non_nullable
+              as AuthException,
       email: null == email
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable

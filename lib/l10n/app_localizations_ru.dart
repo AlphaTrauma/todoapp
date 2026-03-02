@@ -84,20 +84,32 @@ class SRu extends S {
   String get save => 'Сохранить';
 
   @override
-  String get wait => 'Please wait';
+  String get wait => 'Подождите...';
 
   @override
-  String get emailAlreadyInUse => 'Email already in use';
+  String get errorInvalidCredentials => 'Некорректный логин или пароль';
 
   @override
-  String get wrongPassword => 'Wrong password';
+  String get errorEmailAlreadyInUse => 'Электронная почта уже используется';
 
   @override
-  String get userNotFound => 'User not found';
+  String get errorWeakPassword => 'Пароль слишком слабый';
 
   @override
-  String get weakPassword => 'Password too weak';
+  String get errorInvalidEmail => 'Некорректная электронная почта';
 
   @override
-  String get unknownError => 'Unknown error occured';
+  String get errorUnknown => 'Произошла неизвестная ошибка';
+
+  @override
+  String get errorTodoLoad => 'Ошибка загрузки списка задач';
+
+  @override
+  String get errorTodoWrite => 'Ошибка обновления задачи';
+
+  @override
+  String get retry => 'Перезагрузить';
+
+  @override
+  String get emptyTodoList => 'Лист задач пуст';
 }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../presentation/controller/register_cubit.dart';
-import '../../presentation/controller/state/register_state.dart';
+import 'package:todoapp/features/auth/presentation/controller/auth_form_cubit.dart';
+import 'package:todoapp/features/auth/presentation/controller/state/auth_form_state.dart';
+import 'package:todoapp/features/auth/presentation/extensions/auth_exception_l10n.dart';
 import '../widgets/email_field.dart';
 import '../widgets/password_field.dart';
 import 'package:todoapp/l10n/app_localizations.dart';
@@ -18,59 +19,60 @@ class _RegisterPageState extends State<RegisterPage> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      context.read<RegisterCubit>().submit();
+      context.read<AuthFormCubit>().submit();
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Register')),
-      body: BlocListener<RegisterCubit, RegisterState>(
+      appBar: AppBar(title: Text(S.of(context).registerTitle)),
+      body: BlocConsumer<AuthFormCubit, AuthFormState>(
         listener: (context, state) {
           state.whenOrNull(
-            failure: (message, _, __) {
+            failure: (exception, email, password) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(message)),
+                SnackBar(
+                  content: Text(exception.toLocalizedMessage(context)),
+                  backgroundColor: Colors.red,
+                ),
               );
             },
           );
         },
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                EmailField(
-                  onChanged: (v) =>
-                      context.read<RegisterCubit>().emailChanged(v),
-                ),
-                const SizedBox(height: 16),
-                PasswordField(
-                  onChanged: (v) =>
-                      context.read<RegisterCubit>().passwordChanged(v),
-                ),
-                const SizedBox(height: 24),
-                BlocBuilder<RegisterCubit, RegisterState>(
-                  builder: (context, state) {
-                    final isLoading = state.maybeWhen(
-                      loading: (_, __) => true,
-                      orElse: () => false,
-                    );
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            loading: (_, __) => true,
+            orElse: () => false,
+          );
 
-                    return ElevatedButton(
-                      onPressed: isLoading ? null : _submit,
-                      child: isLoading
-                          ? const CircularProgressIndicator()
-                          : Text(S.of(context).registerTitle),
-                    );
-                  },
-                ),
-              ],
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  EmailField(
+                    onChanged: (v) =>
+                        context.read<AuthFormCubit>().emailChanged(v),
+                  ),
+                  const SizedBox(height: 16),
+                  PasswordField(
+                    onChanged: (v) =>
+                        context.read<AuthFormCubit>().passwordChanged(v),
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton(
+                    onPressed: isLoading ? null : _submit,
+                    child: isLoading
+                        ? const CircularProgressIndicator()
+                        : Text(S.of(context).registerTitle),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

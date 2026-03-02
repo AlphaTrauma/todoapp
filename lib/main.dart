@@ -1,4 +1,6 @@
+import 'package:todoapp/features/auth/domain/repositories/auth_repository.dart';
 import 'package:todoapp/features/todo/data/todo_repository.dart';
+import 'package:todoapp/features/todo/domain/repositories/todo_repository.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'app.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -15,14 +17,18 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  final authRepository = AuthRepository();
-  final todoRepository = TodoRepository();
+  final authRepository = FirebaseAuthRepository();
+  final todoRepository = FirestoreTodoRepository();
 
   runApp(
     MultiRepositoryProvider(
       providers: [
-        RepositoryProvider.value(value: authRepository),
-        RepositoryProvider.value(value: todoRepository),
+        RepositoryProvider<AuthRepository>(
+          create: (_) => authRepository,
+        ),
+        RepositoryProvider<TodoRepository>(
+          create: (_) => todoRepository,
+        ),
       ],
       child: MultiBlocProvider(
         providers: [

@@ -25,5 +25,14 @@
   "enterText": "Введите текст",
   "cancel": "Отмена",
   "save": "Сохранить",
-  "wait": "Подождите..."
+  "wait": "Подождите...",
+  "errorInvalidCredentials": "Некорректный логин или пароль",
+  "errorEmailAlreadyInUse": "Электронная почта уже используется",
+  "errorWeakPassword": "Пароль слишком слабый",
+  "errorInvalidEmail": "Некорректная электронная почта",
+  "errorUnknown": "Произошла неизвестная ошибка",
+  "errorTodoLoad": "Ошибка загрузки списка задач",
+  "errorTodoWrite": "Ошибка обновления задачи",
+  "retry": "Перезагрузить",
+  "emptyTodoList": "Лист задач пуст"
 }

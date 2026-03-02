@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todoapp/features/todo/data/todo_repository.dart';
+import 'package:todoapp/features/todo/domain/repositories/todo_repository.dart';
+import 'package:todoapp/features/todo/presentation/extensions/todo_exception_l10n.dart';
 import './controller/todo_cubit.dart';
 import './controller/todo_state.dart';
 import 'package:todoapp/features/auth/presentation/controller/auth_cubit.dart';
@@ -15,12 +16,12 @@ class TodoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authState = context.watch<AuthCubit>().state; 
+    final authState = context.watch<AuthCubit>().state;
     return authState.maybeWhen(
       authenticated: (user) => BlocProvider(
         create: (_) {
           final cubit = TodoCubit(context.read<TodoRepository>());
-          cubit.bindToUser(user.uid);
+          cubit.bindToUser(user.id);
           return cubit;
         },
         child: const _TodoView(),
@@ -39,6 +40,7 @@ class _TodoView extends StatefulWidget {
 
 class _TodoViewState extends State<_TodoView> {
   Future<void> _showAddDialog() async {
+    final todoCubit = context.read<TodoCubit>();
     final titleController = TextEditingController();
     final textController = TextEditingController();
 
@@ -92,13 +94,14 @@ class _TodoViewState extends State<_TodoView> {
       final title = titleController.text.trim();
       final text = textController.text.trim();
 
-      context.read<TodoCubit>().addTodo(title, text);
+      todoCubit.addTodo(title, text);
     }
   }
 
   Future<void> _showEditDialog(
     TodoItem todo,
   ) async {
+    final todoCubit = context.read<TodoCubit>();
     final titleController = TextEditingController(
       text: todo.title,
     );
@@ -166,11 +169,11 @@ class _TodoViewState extends State<_TodoView> {
       final newTitle = titleController.text.trim();
       final newText = textController.text.trim();
 
-      context.read<TodoCubit>().editTodo(
-            todo,
-            newTitle,
-            newText,
-          );
+      todoCubit.editTodo(
+        todo,
+        newTitle,
+        newText,
+      );
     }
   }
 
@@ -185,19 +188,32 @@ class _TodoViewState extends State<_TodoView> {
         onPressed: _showAddDialog,
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: BlocBuilder<TodoCubit, TodoState>(
-              builder: (context, state) {
-                if (!context.read<TodoCubit>().isBound) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return state.maybeWhen(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  failure: (msg) => Center(child: Text(msg)),
-                  success: (todos) => ListView.builder(
+      body: BlocBuilder<TodoCubit, TodoState>(
+        builder: (context, state) {
+          return state.when(
+            initial: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            failure: (exception) => Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(exception.toLocalizedMessage(context)),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => context.read<TodoCubit>().bindToUser(
+                          context.read<AuthCubit>().state.maybeWhen(
+                                authenticated: (user) => user.id,
+                                orElse: () => '',
+                              ),
+                        ),
+                    child: Text(s.retry),
+                  ),
+                ],
+              ),
+            ),
+            success: (todos) => todos.isEmpty
+                ? Center(child: Text(s.emptyTodoList))
+                : ListView.builder(
                     itemCount: todos.length,
                     itemBuilder: (context, index) {
                       final todo = todos[index];
@@ -211,12 +227,8 @@ class _TodoViewState extends State<_TodoView> {
                       );
                     },
                   ),
-                  orElse: () => const SizedBox(),
-                );
-              },
-            ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
