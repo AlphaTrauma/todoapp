@@ -95,6 +95,8 @@ class _TodoViewState extends State<_TodoView> {
       final text = textController.text.trim();
 
       todoCubit.addTodo(title, text);
+      titleController.dispose();
+      textController.dispose();
     }
   }
 
@@ -174,6 +176,8 @@ class _TodoViewState extends State<_TodoView> {
         newTitle,
         newText,
       );
+      titleController.dispose();
+      textController.dispose();
     }
   }
 
