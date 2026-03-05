@@ -44,140 +44,130 @@ class _TodoViewState extends State<_TodoView> {
     final titleController = TextEditingController();
     final textController = TextEditingController();
 
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text(S.of(context).enterTodo),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: titleController,
-                  decoration: InputDecoration(
-                    hintText: S.of(context).enterTitle,
+    try {
+      final result = await showDialog<bool>(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text(S.of(context).enterTodo),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: titleController,
+                    decoration: InputDecoration(
+                      hintText: S.of(context).enterTitle,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: textController,
-                  decoration: InputDecoration(
-                    hintText: S.of(context).enterText,
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: textController,
+                    decoration: InputDecoration(
+                      hintText: S.of(context).enterText,
+                    ),
+                    maxLines: 3,
                   ),
-                  maxLines: 3,
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(S.of(context).cancel),
-            ),
-            TextButton(
-              onPressed: () {
-                final title = titleController.text.trim();
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text(S.of(context).cancel),
+              ),
+              TextButton(
+                onPressed: () {
+                  final title = titleController.text.trim();
 
-                if (title.isEmpty) return;
+                  if (title.isEmpty) return;
 
-                Navigator.of(context).pop(true);
-              },
-              child: Text(S.of(context).save),
-            ),
-          ],
-        );
-      },
-    );
+                  Navigator.of(context).pop(true);
+                },
+                child: Text(S.of(context).save),
+              ),
+            ],
+          );
+        },
+      );
 
-    if (result == true) {
-      final title = titleController.text.trim();
-      final text = textController.text.trim();
+      if (result == true) {
+        final title = titleController.text.trim();
+        final text = textController.text.trim();
 
-      todoCubit.addTodo(title, text);
-      titleController.dispose();
-      textController.dispose();
+        todoCubit.addTodo(title, text);
+      }
+    } finally {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        titleController.dispose();
+        textController.dispose();
+      });
     }
   }
 
-  Future<void> _showEditDialog(
-    TodoItem todo,
-  ) async {
+  Future<void> _showEditDialog(TodoItem todo) async {
     final todoCubit = context.read<TodoCubit>();
-    final titleController = TextEditingController(
-      text: todo.title,
-    );
+    final titleController = TextEditingController(text: todo.title);
+    final textController = TextEditingController(text: todo.text);
 
-    final textController = TextEditingController(
-      text: todo.text,
-    );
-
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text(
-            S.of(context).editTodo,
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: titleController,
-                  autofocus: true,
-                  decoration: InputDecoration(
-                    hintText: S.of(context).enterNewTitle,
+    try {
+      final result = await showDialog<bool>(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text(S.of(context).editTodo),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: titleController,
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      hintText: S.of(context).enterNewTitle,
+                    ),
                   ),
-                ),
-                const SizedBox(
-                  height: 12,
-                ),
-                TextField(
-                  controller: textController,
-                  decoration: InputDecoration(
-                    hintText: S.of(context).enterText,
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: textController,
+                    decoration: InputDecoration(
+                      hintText: S.of(context).enterText,
+                    ),
+                    maxLines: 3,
                   ),
-                  maxLines: 3,
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(S.of(context).cancel),
-            ),
-            TextButton(
-              onPressed: () {
-                final title = titleController.text.trim();
-
-                if (title.isEmpty) {
-                  return;
-                }
-
-                Navigator.of(context).pop(true);
-              },
-              child: Text(
-                S.of(context).save,
+                ],
               ),
             ),
-          ],
-        );
-      },
-    );
-
-    if (result == true) {
-      final newTitle = titleController.text.trim();
-      final newText = textController.text.trim();
-
-      todoCubit.editTodo(
-        todo,
-        newTitle,
-        newText,
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text(S.of(context).cancel),
+              ),
+              TextButton(
+                onPressed: () {
+                  final title = titleController.text.trim();
+                  if (title.isEmpty) return;
+                  Navigator.of(context).pop(true);
+                },
+                child: Text(S.of(context).save),
+              ),
+            ],
+          );
+        },
       );
-      titleController.dispose();
-      textController.dispose();
+
+      if (result == true) {
+        todoCubit.editTodo(
+          todo,
+          titleController.text.trim(),
+          textController.text.trim(),
+        );
+      }
+    } finally {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        titleController.dispose();
+        textController.dispose();
+      });
     }
   }
 
